@@ -1,0 +1,49 @@
+Html Scrapping in Squirrel is available by the **HtmlScraperAnalyzer**.
+
+As an analyzer, the scraper will use yaml files for each one of the websites that will be scraped, containing all syntax to found elements in the page.
+It is necessary to declare the env variable **HTML_SCRAPER_YAML_PATH**, pointing to the folder where the yaml files are stored. If the variable is not present, the HtmlScraperAnalyzer will not do anything.
+
+An example of yaml scraping file is described as it follows:
+
+```yaml
+search:
+ check:
+  domain: mcloud.de
+ search-result-page:
+  regex: results/searchAction
+  resources: 
+    "http://sindice.com/vocab/search#link": .mcloud__container h4 a 
+ download_page:
+  regex: results/detail
+  resources:
+   "http://schema.org/downloadUrl": .download-list li a
+   "http://www.w3.org/2000/01/rdf-schema#label": [class="mary-2"]
+   "http://www.w3.org/2000/01/rdf-schema#comment": .block--padded p
+   "http://schema.org/provider": .table--lined tr:eq(0) td a
+   "http://schema.org/license": .table--lined tr:eq(1) td a
+```
+The file must have the search key, as well the check value, containing the domain of the portal that will be scraped. If this structure is not followed, an exception will be throw.
+The analyzer will check a map of loaded domains, related to found files in **HTML_SCRAPER_YAML_PATH**
+
+
+
+----
+
+
+
+For each one of the pages that will be scraped, should be included two values: **regex** and **resources**. If the file does not follow this hierarchy, an exception will be throw.
+These values are described as follows:
+
+**regex**: the substring of the page's context that could match the URI
+
+**resources**: a list of elements that will be scraped (should be between quotes), followed by the jsoup syntax to find the element.
+
+
+----
+
+The scraper uses Jsoup (https://jsoup.org) as the html parser. It uses a jquery-like selector syntax to select html components instead of Xpath, but it is very simply to use. For syntax reference, please look at https://jsoup.org/apidocs/org/jsoup/select/Selector.html
+
+
+
+
+
